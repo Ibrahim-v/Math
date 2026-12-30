@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب الرياضيات</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1f3f9,#10121a);--ink:light-dark(#14161d,#eef0f6);--mute:light-dark(#5a6070,#a3aabc);
+--line:light-dark(#d9dde8,#2f3444);--soft:light-dark(#eef1f8,#232836);--card:light-dark(#fff,#191d27);
+--pen:light-dark(#1d3fd1,#8ba3ff);--penbg:light-dark(#1d3fd1,#2b49c9);
+--red:light-dark(#c91f2b,#ff7f86);--redbg:light-dark(#fde4e5,#46191e);
+--hi:light-dark(#ffe04d,#6a5600);--blubg:light-dark(#dfe6ff,#1e2a5c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+header{background:var(--penbg);color:#fff;background-image:linear-gradient(#ffffff1c 1px,transparent 1px),linear-gradient(90deg,#ffffff1c 1px,transparent 1px);background-size:24px 24px}
+header>div,main{max-width:980px;margin:auto;padding-inline:20px}
+header>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px}
+h1{font-size:26px;margin:0}
+nav{display:flex;gap:8px}
+nav button{background:none;color:#fff;border-color:#ffffff80}
+nav button[aria-current=true]{background:#fff;color:#1d3fd1}
+main{padding-block:28px 72px}
+h2{font-size:24px;line-height:1.3;margin:0 0 8px}h3{font-size:19px;margin:32px 0 10px}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:15px}
+button{font:inherit;font-weight:600;min-height:44px;padding:6px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--pen)}
+button.go{background:var(--penbg);color:#fff;border-color:var(--penbg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+input,textarea{font:inherit;width:100%;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+label.f{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.card h2{font-size:20px;margin-bottom:10px}.card+.card.gap{margin-top:18px}
+.chips{margin-top:12px}.chips button{font-size:15px;padding:4px 14px;border-radius:22px;font-weight:400}
+.chips [aria-pressed=true]{background:var(--blubg);border-color:var(--pen);font-weight:600}
+.big{width:100%;min-height:54px;font-size:19px}
+.more{margin-top:18px}.more summary{color:var(--pen);font-weight:600;font-size:15px}.more summary::after,.item summary::after{content:"";width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:auto}
+.item summary::after{margin-inline-start:0}details[open]>summary::after{transform:rotate(225deg)}
+#info{margin:16px 0 12px;font-size:16px}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:14px 0 8px}
+.grid button{padding:0;min-height:46px;background:var(--soft);border-color:transparent}
+.grid .good{background:var(--blubg)}.grid .slow{background:var(--hi)}.grid .bad{background:var(--redbg);color:var(--red)}
+.grid [aria-pressed=true]{border-color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-inline-end:6px;vertical-align:-2px}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.seg button{flex:1 1 auto;border-color:transparent;background:none;padding:4px 8px;font-size:15px;font-weight:400;line-height:1.35}
+.seg button[aria-pressed=true]{background:var(--card);border-color:var(--pen);font-weight:600}
+.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.12em;direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+m-f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.86em;line-height:1.3;margin:0 .18em}
+m-n{border-bottom:1.4px solid;padding:0 .25em}m-d{padding:0 .25em}
+m-r{white-space:nowrap}m-r::before{content:"√"}m-r:has(m-i)::before{content:""}m-r m-i{font-size:.65em;vertical-align:.7em}m-r m-i::after{content:"√";font-size:1.54em;vertical-align:-.45em}
+m-b{border-top:1.4px solid;padding:0 .15em}
+sup,sub{line-height:0;font-size:.7em}
+.cases{display:inline-grid;border-left:2px solid;border-radius:10px 0 0 10px;padding:2px 12px;margin:6px 0}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.clock{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;direction:ltr}
+.over{color:var(--red)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--penbg)}
+.prog i.over{background:var(--red)}
+.q{font-size:21px;line-height:2;padding:22px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{font-weight:400;font-size:19px;min-height:66px;text-align:start;display:flex;gap:12px;align-items:center}
+.opts b{color:var(--mute);font-size:15px}
+.opts [aria-pressed=true]{border-color:var(--pen);background:var(--blubg)}
+.keys{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0;direction:ltr}.keys button{min-width:44px;padding:0 8px;font-weight:400}
+.end{margin-top:24px;justify-content:space-between}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--mute)}
+.sum b{display:block;font-size:30px;line-height:1.25;color:var(--ink)}
+.item{border-top:1px solid var(--line)}.item:first-child{border-top:0}
+summary{cursor:pointer;padding:12px 4px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:48px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1 1 180px}
+.tag{border-radius:6px;padding:1px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.ok{background:var(--blubg)}.no{background:var(--redbg);color:var(--red)}.wait{background:var(--soft)}.slow{background:var(--hi)}
+.body{padding:4px 4px 22px}.sol{background:var(--soft);border-radius:10px;padding:14px 18px;margin:10px 0}
+.sol div{padding:3px 0}.note{border:1.5px solid var(--red);border-radius:10px;padding:10px 16px;margin:10px 0;font-size:15px}
+pre{white-space:pre-wrap;font:inherit;margin:4px 0;unicode-bidi:plaintext}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.rk .prog{height:8px;grid-column:1/-1;grid-row:2}.rk span:last-child{font-size:14px;color:var(--mute)}
+.hist{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.hist .t{flex:1 1 220px}
+dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:24px;max-width:400px;box-shadow:0 10px 50px #0008}dialog::backdrop{background:#0007}
+svg.g{direction:ltr;display:block;width:min(300px,100%);height:auto;margin:8px 0}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:16px}main{padding-inline:14px}main{padding-block:18px 48px}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:20px}header>div{padding:12px 14px;flex-wrap:nowrap}nav button{padding:4px 12px;font-size:15px}}
+@media(max-width:820px){.cols,.halves{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div><h1>تدريب الرياضيات</h1><nav><button id="nav-train">تدريب</button><button id="nav-board">لوحتي</button></nav></div></header>
+<main>
+<section id="v-train">
+  <div id="resume" class="note" hidden><p>عندك اختبار ما خلصته.</p><div class="row"><button class="go" id="res-go">كمّل الاختبار</button><button id="res-del">احذفه</button></div></div>
+  <div class="cols">
+    <div class="card">
+      <h2>اختر الأسئلة</h2>
+      <label class="mute" for="range">اكتب من كم إلى كم، أو اضغط على الأرقام</label>
+      <input id="range" autocomplete="off" placeholder="مثال: ⁦5-34⁩ أو ⁦1,4,7-10⁩">
+      <div class="row chips"><button data-pre="all">الكل</button><button data-pre="bad">غلطت فيها</button><button data-pre="slow">طولت فيها</button><button data-pre="new">ما جربتها</button><button data-pre="none">مسح</button></div>
+      <div class="grid" id="grid"></div>
+      <div class="key" id="key"><span><i style="background:var(--redbg)"></i>غلط</span><span><i style="background:var(--hi)"></i>صح بس طولت</span><span><i style="background:var(--blubg)"></i>صح</span></div>
+    </div>
+    <div class="card side">
+      <h2>إعدادات الاختبار</h2>
+      <div id="segs"></div>
+      <details class="more"><summary>خيارات إضافية</summary><div id="segs2"></div></details>
+      <p id="info" aria-live="polite"></p>
+      <button class="go big" id="start">ابدأ الاختبار</button>
+    </div>
+  </div>
+</section>
+<section id="v-quiz" hidden></section>
+<section id="v-result" hidden></section>
+<section id="v-board" hidden></section>
+</main>
+<dialog id="dlg"><p id="dlg-t"></p><div class="row"><button class="go" id="dlg-y">نعم</button><button id="dlg-n">رجوع</button></div></dialog>
+
+<script id="bank">
+/* ===== بنك الأسئلة: كل سؤال له قالب يولد أرقام جديدة، و o=true يعطي أرقام الملف ===== */
+let rnd=Math.random;
+const mul=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pk=a=>a[Math.floor(rnd()*a.length)],nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=n=>String(n).replace('-','−'),sg=n=>n<0?` − ${-n}`:` + ${n}`;
+const m=h=>`<span class="m" dir="ltr">${h}</span>`;
+const f=(a,b)=>`<m-f><m-n>${a}</m-n><m-d>${b}</m-d></m-f>`,rt=(x,n)=>`<m-r>${n?`<m-i>${n}</m-i>`:''}<m-b>${x}</m-b></m-r>`;
+const p=(a,b)=>`${a}<sup>${b}</sup>`,lg=(b,x)=>`log<sub>${b}</sub> ${x}`,arr=' ⇒ ';
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fq=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;if(b<0){a=-a;b=-b}return b==1?N(a):(a<0?'−':'')+f(Math.abs(a),b)};
+const par=(v,h)=>h?`(${v}${sg(-h)})`:v,sq=(v,h)=>p(par(v,h),2);
+const T={s:'sin θ',c:'cos θ',t:'tan θ',S:'csc θ',C:'sec θ',K:'cot θ'};
+const poly=(b,c)=>`${p('x',2)}${b?` ${b<0?'−':'+'} ${Math.abs(b)==1?'':Math.abs(b)}x`:''}${c?sg(c):''}`;
+const S=(...a)=>`{${a.map(N).join(', ')}}`,D=(...a)=>`{${a.map(x=>x+'°').join(', ')}}`;
+const money=x=>x.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const num=(v,tol=1e-6)=>({k:'num',v,tol}),near=v=>[v+1,v-1,v+2,v-2,-v,v+3].map(N);
+const trigAll=x=>shuf(Object.values(T)).filter(y=>y!=x);
+const plot=(h,k)=>{const u=20,X=x=>110+x*u,Y=y=>110-y*u;let s='';for(let i=-5;i<=5;i++)s+=`<path d="M${X(i)} 10V210M10 ${Y(i)}H210" stroke="currentColor" opacity=".16"/>`+(i?`<text x="${X(i)}" y="${Y(0)+11}" text-anchor="middle">${i}</text><text x="${X(0)-4}" y="${Y(i)+3}" text-anchor="end">${i}</text>`:'');
+const L=Math.min(h+5,5-k),R=Math.min(5-h,5-k);return`<svg class="g" viewBox="0 0 220 220" font-size="9" fill="currentColor" role="img" aria-label="تمثيل بياني على شكل V رأسه عند (${h}, ${k})">${s}<path d="M110 10V210M10 110H210" stroke="currentColor" stroke-width="1.5"/><text x="116" y="12" font-size="11">y</text><text x="212" y="106" font-size="11">x</text><path d="M${X(h-L)} ${Y(k+L)}L${X(h)} ${Y(k)}L${X(h+R)} ${Y(k+R)}" fill="none" stroke="#e02a36" stroke-width="2.5"/><circle cx="${X(h)}" cy="${Y(k)}" r="3.5" fill="#e02a36"/></svg>`};
+/* t العنوان، s الوقت بالثواني، g تولد: q السؤال، a الجواب، w خيارات غلط، h خطوات الحل، c التصحيح، n ملاحظة */
+const B=[null,
+{t:'الدالة متعددة التعريف',s:45,g(o){const b=o?2:ri(2,6),C=o?20:ri(10,40),s=o?3:ri(1,7),v=o?2:pk([b,b,ri(1,b),-ri(1,5),b+ri(1,4)]);const r=v>b?C:v<0?v-s:v*v;
+return{q:`لتكن الدالة متعددة التعريف:<br>${m(`f(x) = <span class="cases"><span>${C} , &nbsp; x &gt; ${b}</span><span>${p('x',2)} , &nbsp; 0 ≤ x ≤ ${b}</span><span>x − ${s} , &nbsp; x &lt; 0</span></span>`)}<br>فإن ${m(`f(${N(v)})`)} تساوي:`,a:N(r),w:[C,v-s,v*v,2*v].map(N).concat(near(r)),
+h:[`العدد ${m(N(v))} يقع ضمن ${m(v>b?`x &gt; ${b}`:v<0?'x &lt; 0':`0 ≤ x ≤ ${b}`)}، فنستخدم ${m(v>b?C:v<0?`x − ${s}`:p('x',2))}`,m(`f(${N(v)}) = ${v>b?C:v<0?`${N(v)} − ${s} = ${N(r)}`:`${p(`(${v})`,2)} = ${r}`}`)],c:num(r)}}},
+{t:'قاعدة الدالة من الرسم',s:45,g(o){const h=o?-2:nz(-3,3),k=o?2:nz(-3,3),F=(a,b)=>`f(x) = |x${sg(a)}|${sg(b)}`;
+return{q:`من التمثيل البياني، الدالة هي:${plot(h,k)}`,a:F(-h,k),w:[F(h,k),F(-h,-k),F(h,-k)],h:[`القاعدة: ${m('f(x) = |x + a| + b')}`,`${m('a')}: موجب (يسار)، سالب (يمين)`,`${m('b')}: موجب (أعلى)، سالب (أسفل)`,`الرأس عند ${m(`(${N(h)}, ${N(k)})`)}، يعني ${m(`a = ${N(-h)}`)} و ${m(`b = ${N(k)}`)}`],c:{k:'fx',xs:[-6.3,-1.2,.4,2.7,7.1]}}}},
+{t:'تركيب الدالة مع نفسها',s:60,g(o){const a=o?-3:pk([-5,-4,-3,-2,2,3,4]),x=o?1:ri(1,2),r=a*a*a*x;
+return{q:`إذا كان ${m(`f(x) = ${N(a)}x`)} فإن ${m(`f[f[f(${x})]]`)} يساوي:`,a:N(r),w:[-r,a*a*x,3*a*x,a*x].map(N).concat(near(r)),h:[m(`f[f[f(${x})]] = f[f(${N(a*x)})] = f[${N(a*a*x)}] = ${N(r)}`)],c:num(r)}}},
+{t:'تركيب دالتين من قيم معطاة',s:45,g(o){let k=5,f1=-2,gk=4,fk=3;if(!o){const z=shuf([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]);k=z.find(v=>v>1);[f1,gk,fk]=z.filter(v=>v!=k)}
+return{q:`إذا كان<br>${m(`g(1) = ${k}, &nbsp; f(1) = ${N(f1)}, &nbsp; g(${k}) = ${N(gk)}, &nbsp; f(${k}) = ${N(fk)}`)}<br>فإن ${m('[f ∘ g](1)')} يساوي:`,a:N(fk),w:[f1,gk,k].map(N),h:[`نبدأ من الداخل: ${m(`g(1) = ${k}`)}`,m(`f[g(1)] = f[${k}] = ${N(fk)}`)],c:num(fk)}}},
+{t:'الدالة مع عكسها',s:30,g(o){const n=o?4:ri(2,12),c=o?5:ri(1,9);
+return{q:`قيمة ${m(`f[${p('f','−1')}(${n})]`)} في الدالة ${m(`f(x) = ${p('x',3)} − ${c}`)} تساوي:`,a:N(n),w:[n**3-c,-n,n+c,n-c].map(N).concat(near(n)),h:['الدالة وعكسها يلغي كل منهما الآخر:',m(`f[${p('f','−1')}(${n})] = ${n}`)],c:num(n)}}},
+{t:'تركيب دالتين مع جذر',s:60,g(o){let b=8,x=3,a=1,r=5;if(!o)do{r=ri(3,10);b=ri(2,9);x=ri(2,6);a=r*r-b*x}while(a<1||a>15);
+return{q:`إذا كان ${m(`g(x) = ${b}x`)} و ${m(`f(x) = ${rt(`x + ${a}`)}`)} فإن ${m(`(f ∘ g)(${x})`)} يساوي:`,a:N(r),w:[r*r,b*x,r+1,-r].map(N).concat(near(r)),h:[m(`f[g(${x})] = f[${b} · ${x}] = f[${b*x}]`),m(`= ${rt(`${b*x} + ${a}`)} = ${rt(r*r)} = ${r}`)],c:num(r)}}},
+{t:'مجال دالة كسرية',s:40,g(o){const a=o?8:ri(1,12),b=o?1:nz(-9,9);
+return{q:`مجال الدالة ${m(`f(x) = ${f(`${p('x',2)} + ${a}`,`x${sg(-b)}`)}`)} هو:`,a:`R − {${N(b)}}`,w:[`R − {${N(-b)}}`,'R',`[${N(b)}, ∞)`],h:[`أصفار المقام: ${m(`x${sg(-b)} = 0${arr}x = ${N(b)}`)}`,`نستبعده من ${m('R')}`],c:{k:'not',v:b}}}},
+{t:'مجال دالة الجذر التربيعي',s:40,g(o){const a=o?2:nz(-9,9);
+return{q:`مجال الدالة ${m(`f(x) = ${rt(`x${sg(-a)}`)}`)} هو:`,a:`[${N(a)}, ∞)`,w:[`(${N(a)}, ∞)`,`(−∞, ${N(a)}]`,`[${N(-a)}, ∞)`],h:['ما تحت الجذر لازم يكون أكبر من أو يساوي صفر:',m(`x${sg(-a)} ≥ 0${arr}x ≥ ${N(a)}`)],c:{k:'ge',v:a}}}},
+{t:'طرح دالتين',s:50,g(o){let a=-3,b=5;if(!o)do{a=nz(-9,9);b=nz(-9,9)}while(a==b);const r=b-a;
+return{q:`إذا كان ${m(`f(x) = ${p('x',2)}${sg(a)}`)} و ${m(`g(x) = ${p('x',2)}${sg(b)}`)} فإن ${m('[g − f](x)')} يساوي:`,a:N(r),w:[N(-r),N(a+b),`2${p('x',2)}${sg(r)}`].concat(near(r)),h:[m(`(${p('x',2)}${sg(b)}) − (${p('x',2)}${sg(a)})`),m(`= ${p('x',2)}${sg(b)} − ${p('x',2)}${sg(-a)} = ${N(r)}`)],c:num(r)}}},
+{t:'ضرب دالتين',s:60,g(o){let a=1,b=-3;if(!o)do{a=nz(-7,7);b=nz(-7,7)}while(a+b==0||a==b);
+return{q:`إذا كان ${m(`f(x) = x${sg(a)}`)} و ${m(`g(x) = x${sg(b)}`)} فإن ${m('[f · g](x)')} يساوي:`,a:poly(a+b,a*b),w:[poly(-a-b,a*b),poly(a+b,-a*b),poly(0,a*b),poly(a*b,a+b)],h:[m(`(x${sg(a)})(x${sg(b)})`),m(`= ${p('x',2)}${sg(b)}x${sg(a)}x${sg(a*b)}`),m(`= ${poly(a+b,a*b)}`)],c:{k:'fx',xs:[-3.3,-1,.7,2,5.1]}}}},
+{t:'من الصورة الأسية إلى اللوغاريتمية',s:40,g(o){const[r,n]=o?[2,4]:pk([[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[4,2],[4,3],[5,2],[5,3],[6,2],[7,2],[8,2],[9,2],[10,3]]),b=r**n;
+return{q:`الصورة اللوغاريتمية للدالة الأسية ${m(`${p(`(${b})`,`1/${n}`)} = ${r}`)} هي:`,a:`${lg(b,r)} = ${f(1,n)}`,w:[`${lg(r,b)} = ${f(1,n)}`,`${lg(b,f(1,n))} = ${r}`,`${lg(b,r)} = ${n}`],h:[`القانون: ${m(`${p('b','y')} = x${arr}${lg('b','x')} = y`)}`,m(`b = ${b}, &nbsp; y = ${f(1,n)}, &nbsp; x = ${r}`)],c:{k:'log',b,r,n},
+n:'انتبه: الملف كاتب 16 أس 1/2 = 2، والصحيح أن 16 أس 1/2 = 4، و 16 أس 1/4 = 2. طريقة التحويل نفسها ما تتغير، والأسئلة هنا أرقامها مضبوطة.'}}},
+{t:'لوغاريتم عشري بالحاسبة',s:25,g(o){const n=o?-6:nz(-8,6);const v=n<0?'0.'+'0'.repeat(-n-1)+'1':'1'+'0'.repeat(n);
+return{q:`(بالحاسبة) قيمة ${m('log '+v)} تساوي:`,a:N(n),w:[-n,n-1,n+1].map(N).concat(near(n)),h:[`بالحاسبة مباشرة، أو: ${m(`${v} = ${p(10,N(n))}`)}`],c:num(n)}}},
+{t:'لوغاريتم بأساس غير 10',s:30,g(o){const[q,a,b]=o?[3,2,3]:pk([[2,2,3],[2,3,2],[2,2,5],[2,3,4],[2,3,5],[2,4,3],[2,5,3],[3,2,3],[3,3,2],[3,2,5],[3,3,4],[3,4,3],[5,2,3],[5,3,2]]);
+return{q:`(بالحاسبة) قيمة ${m(lg(q**a,q**b))} تساوي:`,a:fq(b,a),w:[fq(a,b),N(b-a),N(a*b),N(b)],h:[`بالحاسبة مباشرة، أو نوحد الأساس: ${m(`${q**a} = ${p(q,a)}, &nbsp; ${q**b} = ${p(q,b)}`)}`,m(`${lg(q**a,q**b)} = ${fq(b,a)}`)],c:num(b/a,.006)}}},
+{t:'قيمة نسبة مثلثية بالحاسبة',s:30,g(o){const c=o||rnd()<.7,d=o?-150:pk([1,-1])*pk([120,135,150,210,225,240,300,315,330]),v=(c?Math.cos:Math.sin)(d*Math.PI/180),k=Math.round(v*v*4),z=k==1?f(1,2):f(rt(k),2),A=['','−'].flatMap(s=>[f(1,2),f(rt(2),2),f(rt(3),2)].map(x=>s+x)),a=(v<0?'−':'')+z;
+return{q:`(بالحاسبة) قيمة ${m(`${c?'cos':'sin'}(${N(d)}°)`)} تساوي:`,a,w:[(v<0?'':'−')+z,...shuf(A)],h:['بالآلة الحاسبة مباشرة، وتأكد أنها على وضع الدرجات (Deg).',m(`= ${a} ≈ ${N(v.toFixed(3))}`)],c:num(v,.008)}}},
+{t:'تغيير أساس اللوغاريتم',s:35,g(o){const c=o?3:ri(2,9),[A,Bb]=o?[8,5]:shuf([3,5,6,7,8,11,13]).filter(v=>v!=c);
+return{q:`من دلالة اللوغاريتم العشري: ${m(f(lg(c,A),lg(c,Bb)))} تساوي:`,a:lg(Bb,A),w:[lg(A,Bb),lg(c,f(A,Bb)),lg(c,A*Bb)],h:[`القانون: ${m(`${f(lg('x','A'),lg('x','B'))} = ${lg('B','A')}`)}`,m(`= ${lg(Bb,A)}`)],c:num(Math.log(A)/Math.log(Bb),.006)}}},
+{t:'معادلة أسية باللوغاريتم',s:60,g(o){let a=3,b=8;if(!o)do{a=ri(2,9);b=ri(5,60)}while(b<=a||Math.abs(Math.log(b)/Math.log(a)*12-Math.round(Math.log(b)/Math.log(a)*12))<1e-6);const v=Math.log(b)/Math.log(a);
+return{q:`قيمة ${m('x')} في ${m(`${p(a,'x')} = ${b}`)} تساوي (لأقرب جزء من مئة):`,a:v.toFixed(2),w:[(1/v).toFixed(2),(b/a).toFixed(2),Math.log10(b/a).toFixed(2),(v+1).toFixed(2),(v+.5).toFixed(2)],h:[m(`log ${p(a,'x')} = log ${b}${arr}x log ${a} = log ${b}`),m(`x = ${f(`log ${b}`,`log ${a}`)} ≈ ${v.toFixed(2)}`)],c:num(v,.011)}}},
+{t:'معادلة أسية بتوحيد الأساس',s:60,g(o){let b=4,M=3,x=2,k=3,n=3;if(!o)do{b=ri(2,6);M=ri(2,5);x=ri(1,5);k=ri(2,4);n=M*x-k}while(n<1||n>12);
+return{q:`قيمة ${m('x')} في ${m(`${p(b,`${M}x−${n}`)} = ${b**k}`)} تساوي:`,a:N(x),w:[N(k),fq(b**k+n,M),fq(k-n,M),N(k+n)].concat(near(x)),h:[m(`${p(b,`${M}x−${n}`)} = ${p(b,k)}`),m(`${M}x − ${n} = ${k}${arr}${M}x = ${k+n}${arr}x = ${x}`)],c:num(x)}}},
+{t:'الربح المركب',s:150,g(o){const P=o?6e6:pk([5e5,1e6,2e6,3e6,4e6,5e6,8e6]),R=o?45:pk([6,9,12,15,18,24,30,36,45]),[n,w]=o?[3,'أربع شهور']:pk([[3,'أربع شهور'],[4,'ثلاث شهور'],[2,'ست شهور'],[12,'شهر']]),t=o?8:ri(3,10),r=R/100,v=P*(1+r/n)**(n*t);
+return{q:`استثمرت شركة مبلغ ${m(P)} ريال في مشروع تجاري متوقعاً ربحاً سنوياً نسبته ${m(R+'%')} بحيث يضاف إليه رأس المال كل ${w}، فإن المبلغ المتوقع بعد ${m(t)} سنوات مقرباً إلى أقرب جزء من مئة هو:`,a:money(v),w:[P*(1+r)**t,P*(1+r/n)**t,P*(1+r*t),P*(1+r/n)**(n*t-n)].map(money),h:[`القانون: ${m(`A = P${p(`(1 + ${f('r','n')})`,'nt')}`)}`,`${m('P')} المبلغ الأصلي، ${m('r')} النسبة، ${m('n')} عدد مرات الإضافة بالسنة (${m(`12 ÷ ${12/n} = ${n}`)})، ${m('t')} السنوات`,m(`A = ${P}${p(`(1 + ${f(r,n)})`,`${n}×${t}`)} = ${money(v)}`)],c:num(v,1),
+n:o?'الملف كاتب 171757057.1، والحاسبة تعطي 171751057.15 (رقم واحد مكتوب غلط بالملف).':''}}},
+{t:'الدالة العكسية',s:75,g(o){const n=o?4:pk([3,4,5]),c=o?1:nz(-9,9),i=p('f','−1');
+return{q:`إذا كان ${m(`f(x) = ${p('x',n)}${sg(c)}`)}${n==4?` ، ${m('x ≥ 0')}`:''} فإن ${m(`${i}(x)`)} تساوي:`,a:rt(`x${sg(-c)}`,n),w:[rt(`x${sg(c)}`,n),rt('x',n)+sg(-c),p(`(x${sg(-c)})`,n)],h:[`نبدل ${m('x')} مع ${m('y')}: ${m(`x = ${p('y',n)}${sg(c)}`)}`,m(`x${sg(-c)} = ${p('y',n)}`),m(`y = ${rt(`x${sg(-c)}`,n)} = ${i}(x)`)],c:{k:'fx',xs:[15,22.5,31,60],root:n}}}},
+{t:'تبسيط كسر مثلثي',s:50,g(o){const i=o?0:ri(0,3),A=[['c','s'],['s','c']][i%2],top=T[A[0]],sn=A[1]=='s'?'sin':'cos',ot=A[0]=='s'?'sin':'cos',q=`1 − ${p(sn,2)} θ`,z=`${p(ot,2)} θ`,a=i<2?(A[0]=='c'?T.C:T.S):top;
+return{q:`مكافئ العبارة ${m(i<2?f(top,q):f(q,top))} هو:`,a,w:trigAll(a),h:[`من ${m(`${p('sin',2)} θ + ${p('cos',2)} θ = 1`)} نحصل على ${m(`${q} = ${z}`)}`,m(i<2?`${f(top,z)} = ${f(1,top)} = ${a}`:`${f(z,top)} = ${a}`)],c:{k:'trig'}}}},
+{t:'تبسيط عبارة مثلثية',s:75,g(o){const i=o?0:ri(0,3),X=[['c','s','t','C','cos','sin'],['s','c','K','S','sin','cos']][i%2],[a,b,t,r,A1,B1]=X,sum=i<2,ans=sum?T[r]:T[a];
+return{q:`مكافئ العبارة ${m(`${sum?T[a]:T[r]} ${sum?'+':'−'} ${T[b]} ${T[t]}`)} هو:`,a:ans,w:trigAll(ans),h:[m(`${sum?T[a]:f(1,T[a])} ${sum?'+':'−'} ${T[b]}(${f(T[b],T[a])})`),m(sum?`= ${f(`${p(A1,2)} θ + ${p(B1,2)} θ`,T[a])} = ${f(1,T[a])} = ${ans}`:`= ${f(`1 − ${p(B1,2)} θ`,T[a])} = ${f(`${p(A1,2)} θ`,T[a])} = ${ans}`)],c:{k:'trig'}}}},
+{t:'معادلة لوغاريتمية',s:50,g(o){const b=o?2:ri(2,9),C=o?3:ri(2,9),x=o?4:ri(2,12),A=C*x;
+return{q:`قيمة ${m('x')} في ${m(`${lg(b,A)} − ${lg(b,'x')} = ${lg(b,C)}`)} هي:`,a:N(x),w:[A-C,A*C,A+C].map(N).concat(near(x)),h:[m(`${lg(b,f(A,'x'))} = ${lg(b,C)}${arr}${f(A,'x')} = ${C}`),m(`${C}x = ${A}${arr}x = ${x}`)],c:num(x)}}},
+{t:'متطابقات المجموع والفرق',s:45,g(o){const[F,d,s,a]=o?['cos',90,-1,'sin θ']:pk([['cos',90,-1,'sin θ'],['cos',90,1,'−sin θ'],['sin',90,-1,'cos θ'],['sin',90,1,'cos θ'],['sin',180,-1,'sin θ'],['sin',180,1,'−sin θ'],['cos',180,-1,'−cos θ'],['cos',180,1,'−cos θ']]),sd=d==90?1:0,cd=d==90?0:-1,S1=s>0?'+':'−',S2=s>0?'−':'+';
+return{q:`قيمة ${m(`${F}(${d}° ${S1} θ)`)} تساوي:`,a,w:shuf(['sin θ','−sin θ','cos θ','−cos θ']).filter(z=>z!=a),h:[`القانون: ${m(F=='sin'?'sin(A ± B) = sin A cos B ± cos A sin B':'cos(A ± B) = cos A cos B ∓ sin A sin B')}`,m(F=='sin'?`= sin ${d}° cos θ ${S1} cos ${d}° sin θ`:`= cos ${d}° cos θ ${S2} sin ${d}° sin θ`),m(F=='sin'?`= (${sd}) cos θ ${S1} (${N(cd)}) sin θ = ${a}`:`= (${N(cd)}) cos θ ${S2} (${sd}) sin θ = ${a}`)],c:{k:'trig'}}}},
+{t:'معادلة الدائرة',s:60,g(o){const h=o?3:nz(-8,8),k=o?-2:nz(-8,8),r=o?6:ri(3,10),E=(a,b,c)=>`${sq('x',a)} + ${sq('y',b)} = ${c}`;
+return{q:`معادلة الدائرة التي مركزها ${m(`(${N(h)}, ${N(k)})`)} وقطرها ${m(2*r)} وحدة هي:`,a:E(h,k,r*r),w:[E(-h,-k,r*r),E(h,k,4*r*r),E(h,k,2*r)],h:[`نصف القطر: ${m(`r = ${r}${arr}${p('r',2)} = ${r*r}`)}`,`القانون: ${m(`${p('(x − h)',2)} + ${p('(y − k)',2)} = ${p('r',2)}`)}`,m(E(h,k,r*r))],c:{k:'eq'}}}},
+{t:'تحديد نوع القطع',s:50,g(o){let A=1,b=5,C=-3,D=6,F=3;const ty=o?0:pk([0,0,1,1,2,3]);if(!o){D=nz(-8,8);F=-ri(1,9);if(ty==0)do{A=ri(1,4);b=nz(-7,7);C=nz(-5,5)}while(b*b-4*A*C<=0||F*(A*C-b*b/4)-C*D*D/4==0);if(ty==1)do{A=ri(1,5);C=ri(1,5);b=ri(-4,4)}while(b*b-4*A*C>=0||(b==0&&A==C));if(ty==2){const u=ri(1,3),v=nz(-2,3);A=u*u;C=v*v;b=2*u*v}if(ty==3){A=C=ri(1,5);b=0}}
+const d=b*b-4*A*C,NM=['زائد','ناقص','مكافئ','دائرة'],co=(c,v,first)=>c?(first?(c<0?'−':''):(c<0?' − ':' + '))+(Math.abs(c)==1?'':Math.abs(c))+v:'';
+return{q:`نوع القطع ${m(`${co(A,p('x',2),1)}${co(b,'xy')}${co(C,p('y',2))}${co(D,'x')}${sg(F)} = 0`)} هو:`,a:NM[ty],w:NM.filter((_,i)=>i!=ty),h:[m(`A = ${A}, &nbsp; B = ${N(b)}, &nbsp; C = ${N(C)}`),m(`${p('B',2)} − 4AC = ${b*b} − 4(${A})(${N(C)}) = ${N(d)}`),['المميز موجب، فالقطع زائد','المميز سالب، فالقطع ناقص','المميز صفر، فالقطع مكافئ','المميز سالب و A = C و B = 0، فهي دائرة'][ty]],c:{k:'word',v:[/زا[ئي]د/,/ناقص/,/مكاف/,/دا[ئي]ر/][ty]}}}},
+{t:'الاختلاف المركزي',s:90,g(o){const H=o||rnd()<.6,h=o?2:nz(-6,6),k=o?-1:nz(-6,6),a=o?5:ri(4,9),b=o?3:ri(2,a-1),c2=H?a*a+b*b:a*a-b*b,e=Math.sqrt(c2)/a,oth=Math.sqrt(H?a*a-b*b:a*a+b*b)/a,z=x=>x.toFixed(2),cs=Number.isInteger(Math.sqrt(c2))?Math.sqrt(c2):rt(c2);
+return{q:`الاختلاف المركزي للقطع ${m(`${f(sq('x',h),a*a)} ${H?'−':'+'} ${f(sq('y',k),b*b)} = 1`)} هو (لأقرب جزء من مئة):`,a:z(e),w:[z(oth),z(1/e),z(b/a),z(Math.sqrt(c2)),z(a/b),z(e+.3),z(e+.15)].filter(q=>Math.abs(q-e)>.04),h:[`الإشارة ${H?'سالبة، فالقطع زائد':'موجبة، فالقطع ناقص'}: ${m(`${p('c',2)} = ${p('a',2)} ${H?'+':'−'} ${p('b',2)} = ${a*a} ${H?'+':'−'} ${b*b} = ${c2}`)}`,m(`c = ${cs}, &nbsp; a = ${rt(a*a)} = ${a}`),m(`e = ${f('c','a')} = ${f(cs,a)} ≈ ${z(e)}`)],c:num(e,.011),
+n:'انتبه: الملف كاتب المعادلة بإشارة + (يعني قطع ناقص) لكن حلها بقانون القطع الزائد وطلع 1.16. الناقص اختلافه المركزي دايم أقل من 1، ولو حليت سؤال الملف كما هو مكتوب يطلع 0.8. اسأل الأستاذ أي وحدة يقصد. هنا يجيك النوعين بحلهم الصحيح.'}}},
+{t:'اتجاه فتحة القطع المكافئ',s:30,g(o){const X=o||rnd()<.5,s=o?-1:pk([1,-1]),h=o?-1:nz(-7,7),k=o?3:nz(-7,7),q=o?8:4*ri(1,5),O=[p('x','+'),p('x','−'),p('y','+'),p('y','−')],i=(X?0:2)+(s<0?1:0),W=['اليمين','اليسار','الأعلى','الأسفل'];
+return{q:`القطع المكافئ ${m(X?`${sq('y',k)} = ${s<0?'−':''}${q}${par('x',h)}`:`${sq('x',h)} = ${s<0?'−':''}${q}${par('y',k)}`)} فتحته نحو:`,a:O[i],w:O.filter((_,j)=>j!=i),fix:O,h:[`التربيع على ${m(X?'y':'x')} يعني الفتحة على محور ${m(X?'x':'y')}`,`الإشارة ${s<0?'سالبة':'موجبة'}، فالفتحة نحو ${m(O[i])} (${W[i]})`],c:{k:'dir',v:i}}}},
+{t:'مركز القطع الزائد',s:30,g(o){const h=o?3:nz(-9,9);let k=o?-1:nz(-9,9);if(h==k)k=-k;const a=o?20:ri(4,50),b=o?48:ri(4,50),Y=o||rnd()<.5,A=(x,y)=>`(${N(x)}, ${N(y)})`,u=f(sq('x',h),b),v=f(sq('y',k),a);
+return{q:`القطع الزائد ${m(`${Y?v:u} − ${Y?u:v} = 1`)} مركزه هو:`,a:A(h,k),w:[A(-h,-k),A(k,h),A(-h,k),A(h,-k)],h:[`نستخرج ${m('(h, k)')} بعكس الإشارة من ${m('x')} و ${m('y')}`,Y?`انتبه: ${m('y')} مكتوبة أول، لكن ${m('x')} دايم أول في المركز`:'',m(A(h,k))].filter(Boolean),c:{k:'seq',v:[h,k]}}}},
+{t:'حل معادلة مثلثية',s:90,g(o){const c=!o&&rnd()<.35,s=o?-1:pk([1,-1]),n=o?6:ri(1,9),Z={sin1:[30,150],'sin-1':[210,330],cos1:[60,300],'cos-1':[120,240]},F=c?'cos':'sin',v=Z[F+s],qd=c?(s>0?['الأول','الرابع']:['الثاني','الثالث']):(s>0?['الأول','الثاني']:['الثالث','الرابع']),e=c?60:30;
+const how=x=>x<90?`${x}`:x<180?`180 − ${e} = ${x}`:x<270?`180 + ${e} = ${x}`:`360 − ${e} = ${x}`;
+return{q:`حل المعادلة ${m(`${2*n} ${F} θ ${s<0?'+':'−'} ${n} = 0`)} في ${m('0° ≤ θ ≤ 360°')} هو:`,a:D(...v),w:shuf([...Object.values(Z),[30,330],[60,120]].filter(z=>z!=v)).map(z=>D(...z)),h:[m(`${2*n} ${F} θ = ${N(s*n)}${arr}${F} θ = ${s<0?'−':''}${f(1,2)}`),`زاوية الإسناد ${m(e+'°')}`,`الربع ${qd[0]}: ${m(how(v[0]))} &nbsp;|&nbsp; الربع ${qd[1]}: ${m(how(v[1]))}`],c:{k:'set',v}}}},
+{t:'متوسط معدل التغير',s:75,g(o){let a=-1,b=3,c=2;if(!o)do{a=ri(-3,2);b=ri(1,5);c=nz(-6,6)}while(b<=a);const F=x=>x**3+c,r=(F(b)-F(a))/(b-a);
+return{q:`متوسط معدل التغير للدالة ${m(`f(x) = ${p('x',3)}${sg(c)}`)} في ${m(`[${N(a)}, ${N(b)}]`)} يساوي:`,a:N(r),w:[F(b)-F(a),-r,b-a].map(N).concat(near(r)),h:[m(`m = ${f(`f(${b}) − f(${N(a)})`,`${b} − (${N(a)})`)}`),m(`= ${f(`${N(F(b))} − (${N(F(a))})`,b-a)} = ${f(F(b)-F(a),b-a)} = ${N(r)}`)],c:num(r)}}},
+{t:'المقطع y',s:60,g(o){const M=o?2:ri(2,5),s=o?8:ri(2,9),c=o?20:ri(3,40),r=M*s-c;
+return{q:`المقطع ${m('y')} للدالة ${m(`f(x) = ${M}${rt(`${p('x',2)} + ${s*s}`)} − ${c}`)} هو:`,a:N(r),w:[M*s+c,s-c,M*s*s-c].map(N).concat(near(r)),h:[`نعوض ${m('x = 0')}:`,m(`f(0) = ${M}${rt(`0 + ${s*s}`)} − ${c} = ${M}(${s}) − ${c} = ${N(r)}`)],c:{...num(r),alt:[r,-M*s-c]},
+n:`انتبه: الأستاذ في الملف أخذ الجذر ± وكتب جوابين (بطريقته هنا: ${m(S(r,-M*s-c))}). رياضياً رمز الجذر يعطي الموجب بس، والدالة لها مقطع y واحد. الموقع يقبل الجوابين في المقالي، بس اسأل الأستاذ أي وحدة يعتمد.`}}},
+{t:'أصفار الدالة',s:90,g(o){const[x,s,z]=o?[6,8,10]:pk([[6,8,10],[8,6,10],[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[9,12,15],[12,9,15]]),M=o?2:ri(2,5);
+return{q:`الأصفار الجبرية للدالة ${m(`f(x) = ${M}${rt(`${p('x',2)} + ${s*s}`)} − ${M*z}`)} هي:`,a:S(-x,x),w:[S(-z,z),S(x),S(-s,s),S(-x*x,x*x)],h:[m(`${M}${rt(`${p('x',2)} + ${s*s}`)} = ${M*z}${arr}${rt(`${p('x',2)} + ${s*s}`)} = ${z}`),m(`${p('x',2)} + ${s*s} = ${z*z}${arr}${p('x',2)} = ${x*x}${arr}x = ±${x}`)],c:{k:'set',v:[-x,x]}}}},
+{t:'تبسيط عبارة مثلثية إلى أبسط صورة',s:60,g(o){const V={s:['s',''],c:['c',''],t:['s','c'],C:['','c'],S:['','s'],K:['c','s']},[a,b,d,r]=o?['s','C','t','1']:pk([['s','C','t','1'],['c','S','K','1'],['t','S','C','1'],['K','C','S','1'],['c','t','s','1'],['s','K','c','1'],['c','C','t','K'],['s','S','K','t'],['t','c','C','x']].filter(z=>z[3]!='x')),w=k=>V[k][1]?f(V[k][0]?T[V[k][0]]:1,T[V[k][1]]):T[k],a1=r=='1'?'1':T[r],mid=(()=>{const n=[a,b].map(k=>V[k][0]).join(''),e=[a,b].map(k=>V[k][1]).join('');if(n&&n==e)return'1';let N1=[...n],E=[...e];for(const x of[...N1])if(E.includes(x)){N1.splice(N1.indexOf(x),1);E.splice(E.indexOf(x),1)}const j=l=>l.map(x=>T[x]).join(' ')||'1';return E.length?f(j(N1),j(E)):j(N1)})();
+return{q:`العبارة ${m(f(`${T[a]} ${T[b]}`,T[d]))} تكافئ:`,a:a1,w:shuf(['1',...Object.values(T)]).filter(z=>z!=a1),h:[`نحول كل شي إلى ${m('sin')} و ${m('cos')}. البسط: ${m(`${w(a)} · ${w(b)} = ${mid}`)}`,`المقام: ${m(`${T[d]}${w(d)==T[d]?'':` = ${w(d)}`}`)}`,m(r=='1'?`${f(mid,w(d))} = 1`:`${f(1,T[d])} = ${a1}`)],c:{k:'trig'}}}},
+{t:'طول المحور الأكبر',s:40,g(o){const a=o?9:ri(4,13),b=o?6:ri(2,a-1),X=o||rnd()<.5;
+return{q:`طول المحور الأكبر للقطع الناقص ${m(`${f(p('x',2),X?a*a:b*b)} + ${f(p('y',2),X?b*b:a*a)} = 1`)} يساوي:`,a:N(2*a),w:[a,2*b,a*a,b].map(N).concat(near(2*a)),h:[`العدد الأكبر في المقام هو ${m(p('a',2))}`,m(`${p('a',2)} = ${a*a}${arr}a = ${a}${arr}2a = ${2*a}`)],c:num(2*a)}}},
+{t:'دالة زوجية أو فردية',s:45,g(o){const s=o||rnd()<.6,n=o?5:ri(2,7),F=s?'sin':'cos',e=(s?-1:1)*(n%2?-1:1)>0,X=x=>f(`${F} x`,p('x',n)),O=['زوجية','فردية','ليست زوجية ولا فردية','زوجية وفردية معاً'];
+return{q:`الدالة ${m(`f(x) = ${X()}`)} من حيث كونها زوجية أو فردية نوعها هو:`,a:O[e?0:1],w:O.filter((_,i)=>i!=(e?0:1)),h:[`نعوض ${m('−x')}: ${m(`f(−x) = ${f(`${F}(−x)`,p('(−x)',n))} = ${f(`${s?'−':''}${F} x`,`${n%2?'−':''}${p('x',n)}`)}`)}`,m(`= ${e?'':'−'}${X()} = ${e?'':'−'}f(x)`),e?'رجعت نفس الدالة، فهي زوجية':'طلعت سالب الدالة، فهي فردية'],c:{k:'par',v:e}}}},
+{t:'معادلة القطع الناقص من رأسيه',s:120,g(o){const a=o?5:ri(4,10),b=o?3:ri(2,a-1),Y=o||rnd()<.6,E=(y,x)=>Y?`${f(p('y',2),y)} + ${f(p('x',2),x)} = 1`:`${f(p('x',2),y)} + ${f(p('y',2),x)} = 1`,V=s=>Y?`(0, ${N(s*a)})`:`(${N(s*a)}, 0)`;
+return{q:`معادلة القطع الناقص الذي رأساه ${m(`${V(1)}, ${V(-1)}`)} وطول محوره الأصغر ${m(2*b)} وحدات هي:`,a:E(a*a,b*b),w:[E(b*b,a*a),E(a,b),E(4*a*a,4*b*b)],h:[`المركز منتصف الرأسين: ${m('(h, k) = (0, 0)')}`,`الرأسان على محور ${m(Y?'y':'x')}، فـ ${m(p('a',2))} تحت ${m(p(Y?'y':'x',2))}`,m(`2a = ${2*a}${arr}a = ${a}${arr}${p('a',2)} = ${a*a}`),m(`2b = ${2*b}${arr}b = ${b}${arr}${p('b',2)} = ${b*b}`)],c:{k:'eq'}}}},
+{t:'خطا التقارب',s:60,g(o){let a=2,b=6;if(!o)do{a=ri(1,9);b=ri(1,9)}while(a==b);const Y=o||rnd()<.6,[u,v]=Y?[a,b]:[b,a],E=(x,y)=>`y = ± ${x%y==0?(x==y?'':x/y):fq(x,y)}x`;
+return{q:`خطا التقارب للقطع ${m(Y?`${f(p('y',2),a*a)} − ${f(p('x',2),b*b)} = 1`:`${f(p('x',2),a*a)} − ${f(p('y',2),b*b)} = 1`)} هما:`,a:E(u,v),w:[E(v,u),E(u*u,v*v),E(v*v,u*u)],h:[`${m(Y?'y':'x')} هي الموجبة، فالقانون: ${m(`y − k = ± ${Y?f('a','b'):f('b','a')} (x − h)`)}`,m(`a = ${a}, &nbsp; b = ${b}`),m(`y = ± ${f(u,v)} x${arr}${E(u,v)}`)],c:{k:'pm',v:u/v}}}},
+{t:'المقلوب المثلثي',s:30,g(o){const s=o||rnd()<.6;let u=3,d=1;if(!o)do{d=ri(1,4);u=ri(2,9)}while(u<=d||gcd(u,d)>1);const G=s?T.S:T.C,F=s?T.s:T.c,k=u*u-d*d,kr=Math.sqrt(k);
+return{q:`إذا كان ${m(`${G} = ${fq(u,d)}`)} في ${m('0° ≤ θ ≤ 90°')} فإن ${m(F)} يساوي:`,a:fq(d,u),w:['−'+fq(d,u),fq(u,d),Number.isInteger(kr)?fq(kr,u):f(rt(k),u),fq(u-d,u)],h:[`${m(F)} مقلوب ${m(G)}`,m(`${F} = ${f(1,G)} = ${fq(d,u)}`)],c:num(d/u,.006)}}},
+{t:'مجال الدالة الأسية',s:25,g(o){const a=o?3:ri(2,9),c=o?-1:nz(-9,9);
+return{q:`مجال الدالة ${m(`f(x) = ${p(a,'x')}${sg(c)}`)} هو:`,a:'R',w:[`(${N(c)}, ∞)`,'R − {0}','[0, ∞)'],h:['مجال الدالة الأسية هو جميع الأعداد الحقيقية.',`انتبه لا تخلط مع المدى: المدى ${m(`(${N(c)}, ∞)`)}`],c:{k:'R'}}}},
+{t:'ضعف الزاوية',s:120,g(o){let[x,y,z]=o?[12,5,13]:pk([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]);if(!o&&rnd()<.5)[x,y]=[y,x];const s=o||rnd()<.7,G=s?['sin','cos']:['cos','sin'];
+return{q:`قيمة ${m('sin 2θ')} إذا كان ${m(`${G[0]} θ = ${f(x,z)}`)} في ${m('0° ≤ θ ≤ 90°')} هي:`,a:fq(2*x*y,z*z),w:[fq(2*x,z),fq(x*y,z*z),fq(Math.abs(y*y-x*x),z*z)],h:[m(`${p('sin',2)} θ + ${p('cos',2)} θ = 1${arr}${p(G[1],2)} θ = 1 − ${f(x*x,z*z)} = ${f(y*y,z*z)}`),m(`${G[1]} θ = ${f(y,z)}`),m(`sin 2θ = 2 sin θ cos θ = 2(${f(s?x:y,z)})(${f(s?y:x,z)}) = ${fq(2*x*y,z*z)}`)],c:num(2*x*y/z/z,.0055)}}},
+{t:'نصف الزاوية',s:90,g(o){const s=o||rnd()<.65,[n,d]=o?[1,2]:pk(s?[[1,2],[1,3],[1,4],[2,3],[3,5],[1,5],[2,5]]:[[3,4],[4,5],[5,6],[4,5]]),cn=s?d*d-2*n*n:2*n*n-d*d,D2=d*d,F=s?'sin':'cos',g=gcd(cn,D2),kn=cn/g,kd=D2/g;
+return{q:`إذا كان ${m(`cos θ = ${fq(cn,D2)}`)} في ${m('0° ≤ θ ≤ 90°')} فإن ${m(`${F} ${f('θ',2)}`)} يساوي:`,a:fq(n,d),w:['−'+fq(n,d),fq(n*n,d*d),fq(kn,2*kd),f(rt(3),2),fq(d-n,d),fq(1,7)],h:[`القانون: ${m(`${F} ${f('θ',2)} = ± ${rt(f(`1 ${s?'−':'+'} cos θ`,2))}`)}`,m(`= ${rt(f(`1 ${s?'−':'+'} ${fq(cn,D2)}`,2))} = ${rt(f(n*n,d*d))} = ${fq(n,d)}`),'نأخذ الموجب لأن نصف الزاوية في الربع الأول'],c:num(n/d,.006)}}}
+];
+/* تحويل الصيغة المعروضة إلى نص، وتنظيف كتابة الطالب */
+function toText(h){let t=h,u;do{u=t;t=t.replace(/<m-f><m-n>((?:(?!<m-[fr]>).)*?)<\/m-n><m-d>((?:(?!<m-[fr]>).)*?)<\/m-d><\/m-f>/g,'(($1)/($2))').replace(/<m-r>(?:<m-i>(.)<\/m-i>)?<m-b>((?:(?!<m-[fr]>).)*?)<\/m-b><\/m-r>/g,(_,i,x)=>i?`root${i}(${x})`:`√(${x})`)}while(t!=u);
+return t.replace(/<sup>(.*?)<\/sup>/g,'^($1)').replace(/<sub>(.*?)<\/sub>/g,'_($1)').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ')}
+function clean(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[−–—]/g,'-').replace(/[×·∙]/g,'*').replace(/÷/g,'/').replace(/[،;؛]/g,',').replace(/ثيتا|theta/gi,'θ').replace(/جذر|sqrt/gi,'√').replace(/⁴√/g,'root4').replace(/³√/g,'root3').replace(/⁵√/g,'root5').replace(/[⁰¹²³⁴-⁹]+/g,x=>'^'+[...x].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).replace(/[₀-₉]+/g,x=>'_('+[...x].map(c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join('')+')').replace(/[°\u200e\u200f\u2066-\u2069]/g,'').toLowerCase().trim()}
+/* حاسبة تعابير صغيرة بدون eval */
+function ev(s,V={}){let i=0;const ws=()=>{while(s[i]==' ')i++},at=x=>(ws(),s.startsWith(x,i)),eat=x=>at(x)&&(i+=x.length,true),bad=()=>{throw 0},FN=['sin','cos','tan','sec','csc','cot','log','ln'];
+const G={sin:Math.sin,cos:Math.cos,tan:Math.tan,sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),cot:x=>1/Math.tan(x),log:Math.log10,ln:Math.log};
+const E=()=>{let v=M();for(;;){if(eat('+'))v+=M();else if(eat('-'))v-=M();else return v}};
+const st=()=>(ws(),i<s.length&&/[\d.a-zθπ(√]/.test(s[i]));
+const M=()=>{let v=U();for(;;){if(eat('*'))v*=U();else if(eat('/'))v/=U();else if(st())v*=P();else return v}};
+const U=()=>eat('-')?-U():eat('+')?U():P();
+const P=()=>{const a=A();return eat('^')?a**U():a};
+const nm=()=>{ws();const z=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!z)bad();i+=z[0].length;return+z[0]};
+const arg=()=>{let v=P();while(st()&&!FN.some(at))v*=P();return v};
+const A=()=>{ws();if(eat('(')){const v=E();eat(')')||bad();return v}if(eat('|')){const v=E();eat('|')||bad();return Math.abs(v)}if(eat('√'))return Math.sqrt(A());
+let z=/^root(\d)/.exec(s.slice(i));if(z){i+=5;return Math.pow(A(),1/z[1])}
+for(const n of FN)if(eat(n)){if(n=='log'){let b=10;if(eat('_'))b=eat('(')?(z=E(),eat(')')||bad(),z):nm();else{z=/^\s*(\d+)(\s+[\d(]|\()/.exec(s.slice(i));if(z)b=nm()}return Math.log(arg())/Math.log(b)}let q=1;if(eat('^'))q=eat('(')?(z=E(),eat(')')||bad(),z):nm();return G[n](arg())**q}
+if(eat('π'))return Math.PI;for(const n of['x','y','θ'])if(n in V&&eat(n))return V[n];return nm()};
+const v=E();ws();if(i<s.length||Number.isNaN(v))bad();return v}
+const eqn=(a,b,t=1e-6)=>Math.abs(a-b)<=t*Math.max(1,Math.abs(b));
+/* true صح، false غلط، null ما قدر يقرأ الجواب */
+function check(Q,inp){const c=Q.c;let s=clean(inp);if(!s)return false;const T0=clean(toText(Q.a)),last=z=>z.split(/[=≈]/).pop().trim();
+const list=z=>{z=last(z).replace(/[{}\[\]]/g,'').replace(/^\((.*)\)$/,'$1').replace(/\s+(و|أو|او|or|and)\s*/g,',').replace(/x\s*=/g,'');return z.split(',').filter(q=>q.trim()).flatMap(q=>/±/.test(q)?[ev(q.replace('±','-')),ev(q.replace('±',''))]:[ev(q)])};
+const same=(a,b)=>a.length==b.length&&a.every((x,i)=>eqn(x,b[i]));const srt=a=>[...a].sort((x,y)=>x-y);
+try{switch(c.k){
+case'num':{if(c.alt)try{if(same(srt(list(s)),srt(c.alt)))return true}catch{}let z=last(s).replace(/ريال|﷼/g,'').trim();z=/^-?\d+,\d{1,2}$/.test(z)&&Math.abs(c.v)<1000?z.replace(',','.'):z.replace(/,/g,'');if(/[xθ]/.test(z)){const u=ev(z,{x:1.37,θ:.7}),w=ev(z,{x:2.91,θ:.4});return eqn(u,w)&&Math.abs(u-c.v)<=c.tol}return Math.abs(ev(z)-c.v)<=c.tol+1e-9}
+case'set':return same(srt([...new Set(list(s))]),srt(c.v));
+case'seq':return same(list(s),c.v);
+case'fx':{const z=last(s),t=last(T0),go=q=>c.xs.every(x=>eqn(ev(q,{x}),ev(t,{x}),1e-4));if(c.root){const q=z.replace(new RegExp(`(\\^?${c.root})\\s*√`),'root'+c.root);if(q!=z)return go(q)}return go(z)}
+case'trig':{const z=last(s).replace(/(sin|cos|tan|sec|csc|cot)(\^\(?\d\)?)?(?=\s*($|[-+*/)]))/g,'$1$2θ');return[.4,.9,1.2].every(θ=>eqn(ev(z,{θ,x:θ}),ev(T0,{θ}),1e-4))}
+case'eq':{const d=(z,x,y)=>{const[l,r]=z.split('=');return ev(l,{x,y})-ev(r,{x,y})};if(s.split('=').length!=2)return null;const pt=[[1.3171,.7393],[-2.1239,3.4177],[5.2713,-1.6119],[.4337,8.8231]],k=pt.map(([x,y])=>d(s,x,y)/d(T0,x,y));return isFinite(k[0])&&Math.abs(k[0])>1e-9&&k.every(z=>eqn(z/k[0],1,1e-4))}
+case'pm':{if(!/±|\+-/.test(s)){const q=s.split(/,|\sو\s*/).map(last).filter(Boolean);if(q.length!=2)return false;return same(srt(q.map(z=>ev(z,{x:1}))),[-c.v,c.v])}const z=last(s).replace(/±|\+-/,'');return[1,2.5].every(x=>eqn(Math.abs(ev(z,{x})),c.v*x,.005))}
+case'log':{const z=s.replace(/[\s_()]/g,'').replace(/=(.*)/,(_,r)=>{try{return'='+ev(r).toFixed(3)}catch{return'='+r}});return/^log/.test(z)?z==`log${c.b}${c.r}=${(1/c.n).toFixed(3)}`:null}
+case'not':{const z=s.replace(/\s/g,'').replace(/[ℝح]/g,'r');return z==`r-{${c.v}}`||z==`r/{${c.v}}`||z==`r\\{${c.v}}`||z==`x≠${c.v}`||z==`r-(${c.v})`||z==`r-${c.v}`?true:/^r|^x/.test(z)?false:null}
+case'ge':{const z=s.replace(/\s/g,'').replace('+∞','∞').replace('>=','≥');return z==`[${c.v},∞)`||z==`x≥${c.v}`||z==`[${c.v},∞[`?true:/[[(x]/.test(z)?false:null}
+case'R':{const z=s.replace(/\s/g,'').replace('+∞','∞');return/^(r|ℝ|ح|\(-∞,∞\))$/.test(z)||/^(جميع|كل)?(ال)?[اأ]عداد(ال)?حقيقي[ةه]$/.test(z)?true:/[\d∞]/.test(z)?false:null}
+case'word':return c.v.test(s)&&(s.match(/زا[ئي]د|ناقص|مكاف|دا[ئي]ر/g)||[]).length==1;
+case'dir':{const z=s.replace(/[\s^()]/g,''),i=['x+','x-','y+','y-'].indexOf(z.replace(/^([+-])([xy])$/,'$2$1')),a=z.length==1?'abcd'.indexOf(z):-1,w=[/يمين/,/يسار/,/[اأ]على|فوق/,/[اأ]سفل|تحت/].findIndex(r=>r.test(z)),k=[i,a,w].find(q=>q>=0);return k==null?null:k==c.v}
+case'par':{const e=/زوجي/.test(s),d=/فردي/.test(s);return e==d?(e?false:null):e==c.v}
+}}catch{return null}return null}
+function make(n,seed,o){rnd=mul(seed);const Q=B[n].g(!!o);const seen=new Set([toText(Q.a)]);const w=[];for(const x of Q.w){const t=toText(String(x));if(!seen.has(t)&&w.length<3){let dup=false;try{const v=ev(clean(t));dup=[Q.a,...w].some(y=>{try{return Math.abs(ev(clean(toText(y)))-v)<1e-9}catch{return false}})}catch{}if(dup)continue;seen.add(t);w.push(String(x))}}
+Q.o=Q.fix||shuf([Q.a,...w]);Q.i=Q.o.indexOf(Q.a);Q.w=w;return Q}
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),NQ=41,L='أبجد';
+let mem={};const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return mem[k]??d}},save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{ask('المتصفح ما قدر يحفظ. نزّل نسخة احتياطية من لوحتي.',null)}};
+let H=load('mt_hist',[]),cur=load('mt_cur',null),opt={mode:'mc',num:'new',order:'seq',pace:1,auto:0,...load('mt_opt',{})},sel=new Set(),view='train',tick=null,lastT=0;
+const mmss=s=>{s=Math.max(0,Math.round(s));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},tm=s=>`<bdi dir="ltr">${mmss(s)}</bdi>`;
+function ask(t,yes){$('dlg-t').textContent=t;$('dlg-n').hidden=!yes;$('dlg-y').textContent=yes?'نعم':'طيب';$('dlg-y').onclick=()=>{$('dlg').close();yes&&yes()};$('dlg').showModal()}
+$('dlg-n').onclick=()=>$('dlg').close();
+function show(v){view=v;for(const k of['train','quiz','result','board'])$('v-'+k).hidden=k!=v;$('nav-train').setAttribute('aria-current',v=='train');$('nav-board').setAttribute('aria-current',v=='board');clearInterval(tick);if(v=='train')train();if(v=='board')board();scrollTo(0,0)}
+/* إحصائيات كل سؤال */
+function stats(){const S={};for(let n=1;n<=NQ;n++)S[n]={n,c:0,bad:0,t:0,lim:0,over:0,last:null};for(const h of H)for(const x of h.items){const s=S[x.n];if(!s)continue;s.c++;s.t+=x.t;s.lim+=x.lim;if(x.ok===false)s.bad++;if(x.t>x.lim)s.over++;s.last=x}return S}
+const state=s=>!s.last?'':s.last.ok===false?'bad':s.last.t>s.last.lim?'slow':s.last.ok?'good':'';
+/* صفحة التدريب */
+function parse(v){v=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s*(إلى|الى|الي|لين|to|[-–—−])\s*/g,'-');const r=new Set();for(const z of v.matchAll(/(\d+)(?:-(\d+))?/g)){let a=+z[1],b=+(z[2]||a);if(a>b)[a,b]=[b,a];for(let i=Math.max(1,a);i<=Math.min(NQ,b);i++)r.add(i)}return r}
+const fmtSel=()=>{const a=[...sel].sort((x,y)=>x-y),o=[];for(let i=0;i<a.length;i++){let j=i;while(a[j+1]==a[j]+1)j++;o.push(j>i?`${a[i]}-${a[j]}`:a[i]);i=j}return o.join(', ')};
+const lim=n=>Math.round(B[n].s*(opt.mode=='es'?1.5:1)*opt.pace/5)*5;
+const SEG=[['mode','طريقة الحل',[['mc','خيارات'],['es','مقالي']]],['pace','وقت السؤال',[[1.5,'مريح'],[1,'عادي'],[.6,'سريع']]],['num','الأرقام',[['new','جديدة'],['org','أرقام الملف']]],['order','الترتيب',[['seq','بالترتيب'],['mix','عشوائي']]],['auto','إذا خلص الوقت',[[0,'خلني أكمل'],[1,'انقلني للي بعده']]]];
+const segs=a=>a.map(([k,t,o])=>`<label class="f" id="l-${k}">${t}</label><div class="seg" role="group" aria-labelledby="l-${k}">${o.map(([v,x])=>`<button data-k="${k}" data-v="${v}">${x}</button>`).join('')}</div>`).join('');
+$('segs').innerHTML=segs(SEG.slice(0,2));$('segs2').innerHTML=segs(SEG.slice(2));
+$('v-train').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const v=b.dataset.v;opt[b.dataset.k]=isNaN(v)?v:+v;save('mt_opt',opt);info()});
+function info(){for(const b of document.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',String(opt[b.dataset.k])==b.dataset.v);for(const b of $('grid').children)b.setAttribute('aria-pressed',sel.has(+b.dataset.n));const c=sel.size;$('info').innerHTML=c?`<b>${c}</b> سؤال، الوقت ${tm([...sel].reduce((s,n)=>s+lim(n),0))}`:'<span class="mute">حدد الأسئلة أول.</span>';$('start').disabled=!c}
+function train(){const S=stats(),A=Object.values(S);$('resume').hidden=!cur;$('key').hidden=!H.length;const has={bad:A.some(s=>state(s)=='bad'),slow:A.some(s=>s.last&&s.last.t>s.last.lim),new:H.length&&A.some(s=>!s.last)};for(const k in has)document.querySelector(`[data-pre=${k}]`).hidden=!has[k];$('grid').innerHTML=Array.from({length:NQ},(_,i)=>`<button data-n="${i+1}" class="${state(S[i+1])}" title="${B[i+1].t}">${i+1}</button>`).join('');info()}
+$('grid').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;sel.has(n)?sel.delete(n):sel.add(n);$('range').value=fmtSel();info()};
+$('range').oninput=()=>{sel=parse($('range').value);info()};
+$('range').onkeydown=e=>{if(e.key=='Enter'&&!$('start').disabled)$('start').click()};
+function pre(k){const S=stats();sel=new Set(Object.values(S).filter(s=>k=='all'||k=='bad'&&s.last?.ok===false||k=='slow'&&s.last&&s.last.t>s.last.lim||k=='new'&&!s.last).map(s=>s.n));$('range').value=fmtSel();info()}
+document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>pre(b.dataset.pre));
+function begin(ns){rnd=Math.random;let a=shuf(ns);if(opt.order=='seq')a.sort((x,y)=>x-y);cur={id:Date.now(),mode:opt.mode,org:opt.num=='org',auto:opt.auto,i:0,items:a.map(n=>({n,seed:Math.floor(Math.random()*2**31),t:0,lim:lim(n),ans:null,txt:'',work:''}))};save('mt_cur',cur);quiz()}
+$('start').onclick=()=>{const go=()=>begin([...sel]);cur?ask('عندك اختبار ما خلصته. تبي تحذفه وتبدأ جديد؟',go):go()};
+$('res-go').onclick=()=>quiz();$('res-del').onclick=()=>ask('تحذف الاختبار اللي ما خلصته؟',()=>{cur=null;save('mt_cur',null);train()});
+/* الاختبار */
+const KEYS=['√','²','³','⁴','^','/','±','°','θ','π','∞','≥','≠','|','{','}','[',']','(',')'];
+function quiz(){show('quiz');drawQ();lastT=Date.now();tick=setInterval(step,250)}
+function step(){const n=Date.now(),d=(n-lastT)/1000;lastT=n;if(d>90||$('dlg').open)return;const x=cur.items[cur.i],was=x.t;x.t+=d;if(Math.floor(was)!=Math.floor(x.t)){save('mt_cur',cur)}clock();if(cur.auto&&was<x.lim&&x.t>=x.lim){x.t=x.lim+.5;cur.i<cur.items.length-1?move(1):finish()}}
+function clock(){const x=cur.items[cur.i],l=x.lim-x.t,c=$('clock');if(!c)return;c.textContent=l>=0?mmss(Math.ceil(l)):'+'+mmss(-l);c.classList.toggle('over',l<0);$('tb').style.width=Math.min(100,x.t/x.lim*100)+'%';$('tb').classList.toggle('over',l<0);$('late').textContent=l<0?'تجاوزت الوقت':'باقي للسؤال'}
+const answered=x=>x.ans!=null||x.txt.trim()||x.work.trim();
+function drawQ(){const x=cur.items[cur.i],Q=make(x.n,x.seed,cur.org),z=cur.items.length,last=cur.i==z-1;
+$('v-quiz').innerHTML=`<div class="card"><div class="bar"><div><b>${cur.i+1} من ${z}</b><div class="mute">سؤال ${x.n}: ${B[x.n].t}</div></div><div><div class="mute" id="late"></div><div class="clock" id="clock"></div></div></div><div class="prog"><i id="tb"></i></div>
+<div class="q">${Q.q}</div>${cur.mode=='mc'?`<div class="opts" id="opts">${Q.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${x.ans===i}"><b>${L[i]}</b><span>${/[ء-ي]/.test(o)?o:m(o)}</span></button>`).join('')}</div>`:
+`<label class="f" for="work">خطوات الحل</label><textarea id="work" dir="auto" placeholder="اكتب حلك خطوة خطوة (اختياري لو حليت بالورقة)">${esc(x.work)}</textarea><div class="keys" id="keys">${KEYS.map(k=>`<button tabindex="-1">${k}</button>`).join('')}</div><label class="f" for="txt" style="margin-top:8px">الجواب النهائي</label><input id="txt" dir="auto" autocomplete="off" value="${esc(x.txt)}"><p class="mute" style="margin-top:6px">الكسر يكتب 3/2، والأس x^2، واللوغاريتم log_5 8</p>`}
+<div class="row end"><button id="prev" ${cur.i?'':'disabled'}>السابق</button><div class="row"><button id="quit" ${last?'hidden':''}>إنهاء</button><button class="go" id="next">${last?'صحّح':'التالي'}</button></div></div></div>`;
+clock();$('prev').onclick=()=>move(-1);$('next').onclick=()=>last?done():move(1);$('quit').onclick=done;
+if(cur.mode=='mc')$('opts').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
+else{let foc=$('txt');for(const id of['work','txt'])Object.assign($(id),{oninput(){x[id]=this.value;save('mt_cur',cur)},onfocus(){foc=this}});$('keys').onmousedown=e=>e.preventDefault();$('keys').onclick=e=>{if(e.target.tagName!='BUTTON')return;foc.focus();foc.setRangeText(e.target.textContent,foc.selectionStart,foc.selectionEnd,'end');foc.oninput()};$('txt').onkeydown=e=>{if(e.key=='Enter')$('next').click()}}}
+function choose(i){const x=cur.items[cur.i];x.ans=x.ans===i?null:i;save('mt_cur',cur);for(const b of $('opts').children)b.setAttribute('aria-pressed',x.ans===+b.dataset.i)}
+function move(d){cur.i+=d;save('mt_cur',cur);drawQ();scrollTo(0,0)}
+function done(){const e=cur.items.filter(x=>!answered(x)).length;e?ask(`باقي ${e} سؤال بدون جواب، وبتنحسب غلط. تنهي الاختبار؟`,finish):finish()}
+addEventListener('keydown',e=>{if(view!='quiz'||cur?.mode!='mc'||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;const k='1234'.indexOf(e.key);if(k>=0&&e.key)choose(k);else if(e.key=='Enter'&&e.target.tagName!='BUTTON')$('next').click()});
+function finish(){if($('dlg').open)$('dlg').close();for(const x of cur.items){const Q=make(x.n,x.seed,cur.org);x.t=Math.round(x.t);x.ok=cur.mode=='mc'?x.ans===Q.i:x.txt.trim()?check(Q,x.txt):x.work.trim()?null:false}
+const h={id:cur.id,end:Date.now(),mode:cur.mode,org:cur.org,items:cur.items};H.push(h);save('mt_hist',H);cur=null;save('mt_cur',null);result(h)}
+/* النتيجة */
+const tag=x=>x.ok?'<span class="tag ok">صح</span>':x.ok===false?'<span class="tag no">غلط</span>':'<span class="tag wait">صححه بنفسك</span>';
+const sums=h=>{const g=h.items.filter(x=>x.ok).length;return{g,z:h.items.length,t:h.items.reduce((s,x)=>s+x.t,0),slow:h.items.filter(x=>x.t>x.lim).length,w:h.items.filter(x=>x.ok==null).length}};
+function result(h){show('result');const el=$('v-result'),head=()=>{const s=sums(h);return`<div class="sum"><div><b>${s.g} من ${s.z}</b>إجابات صحيحة (${Math.round(s.g/s.z*100)}%)</div><div><b>${tm(s.t)}</b>الوقت كامل</div><div><b>${tm(s.t/s.z)}</b>متوسط السؤال</div><div><b>${s.slow}</b>أسئلة طولت فيها</div></div>${s.w?`<p>${s.w} سؤال ما قدرت أقرأ جوابه. افتحه وقارنه بالحل وصححه.</p>`:''}`};
+el.innerHTML=`<h2>نتيجة الاختبار</h2><p class="mute">${new Date(h.end).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'})}، ${h.mode=='mc'?'خيارات':'مقالي'}</p><div id="head">${head()}</div><div class="row" style="margin-bottom:18px"><button class="go" id="again">أعد الغلط والبطيء بأرقام جديدة</button><button id="toboard">لوحتي</button></div><div class="card"><div class="row chips" id="flt" style="margin:0 0 10px"><button data-f="all">الكل</button><button data-f="bad">الغلط</button><button data-f="slow">اللي طولت فيها</button></div><p class="mute" id="none" hidden>ما فيه أسئلة هنا.</p><div id="list">
+${h.items.map((x,j)=>{const Q=make(x.n,x.seed,h.org),A=o=>/[ء-ي]/.test(o)?o:m(o);return`<details class="item" data-j="${j}"><summary><b>سؤال ${x.n}</b><span class="t">${B[x.n].t}</span>${x.t>x.lim?'<span class="tag slow">طولت</span>':''}<span>${tm(x.t)} <span class="mute">من ${tm(x.lim)}</span></span><span class="g">${tag(x)}</span></summary><div class="body"><div class="q" style="font-size:19px;padding:6px 0">${Q.q}</div>
+<p>جوابك: ${h.mode=='mc'?(x.ans==null?'ما جاوبت':A(Q.o[x.ans])):x.txt.trim()?`<bdi>${esc(x.txt)}</bdi>`:'ما كتبت جواب نهائي'}</p>${x.work?`<p>حلك:</p><pre>${esc(x.work)}</pre>`:''}<div class="sol"><div><b>الجواب الصحيح: ${A(Q.a)}</b></div>${Q.h.map(s=>`<div>${s}</div>`).join('')}</div>${Q.n?`<div class="note">${Q.n}</div>`:''}
+${h.mode=='es'?`<div class="row"><span class="mute">التصحيح مو مضبوط؟</span><button data-ok="1">احسبه صح</button><button data-ok="0">احسبه غلط</button></div>`:''}</div></details>`}).join('')}</div></div>`;
+const flt=k=>{let c=0;for(const b of $('flt').children)b.setAttribute('aria-pressed',b.dataset.f==k);for(const d of $('list').children){const x=h.items[d.dataset.j];d.hidden=k=='bad'?!!x.ok:k=='slow'?x.t<=x.lim:false;c+=!d.hidden}$('none').hidden=c>0};flt('all');
+el.onclick=e=>{const q=e.target.dataset.f;if(q)return flt(q);const b=e.target.closest('[data-ok]');if(!b)return;const d=b.closest('details'),x=h.items[d.dataset.j];x.ok=b.dataset.ok=='1';save('mt_hist',H);d.querySelector('.g').innerHTML=tag(x);$('head').innerHTML=head()};
+$('toboard').onclick=()=>show('board');const re=()=>h.items.filter(x=>x.ok!==true||x.t>x.lim).map(x=>x.n);$('again').disabled=!re().length;$('again').onclick=()=>retry(re())}
+function retry(ns){if(!ns.length)return;const go=()=>{sel=new Set(ns);$('range').value=fmtSel();opt.num='new';begin([...sel])};cur?ask('عندك اختبار ما خلصته. تبي تحذفه وتبدأ جديد؟',go):go()}
+/* اللوحة */
+function board(){const el=$('v-board');const more=(a,f)=>a.slice(0,5).map(f).join('')+(a.length>5?`<details class="more" style="margin:0"><summary>باقي الأسئلة (${a.length-5})</summary>${a.slice(5).map(f).join('')}</details>`:'');const tools=`<div class="card" style="margin-top:18px"><h2>نسخة احتياطية</h2><p class="mute">الاختبارات محفوظة في هذا المتصفح على جهازك. لو بتمسح بيانات المتصفح أو تغير الجهاز، نزّل نسخة.</p><div class="row"><button id="exp" ${H.length?'':'disabled'}>نزّل نسخة</button><button id="imp">استرجع نسخة</button><input type="file" id="file" accept=".json" hidden></div></div>`;
+if(!H.length)el.innerHTML=`<h2>لوحتك فاضية للحين</h2><p>خلص أول اختبار، وهنا يطلع لك وين تغلط ووين تطول.</p><button class="go" id="first">ابدأ تدريب</button>${tools}`;
+else{const S=Object.values(stats()),all=H.flatMap(h=>h.items),g=all.filter(x=>x.ok).length,bad=S.filter(s=>s.bad).sort((a,b)=>b.bad/b.c-a.bad/a.c||b.bad-a.bad),slow=S.filter(s=>s.c&&s.t>s.lim).sort((a,b)=>b.t/b.lim-a.t/a.lim),mx=Math.max(1,...slow.map(s=>s.t/s.lim));
+el.innerHTML=`<h2>لوحتي</h2><div class="sum"><div><b>${H.length}</b>اختبارات</div><div><b>${all.length}</b>سؤال حليته</div><div><b>${Math.round(g/all.length*100)}%</b>نسبة الصح</div><div><b>${S.filter(s=>s.c).length} من ${NQ}</b>أسئلة جربتها</div></div>
+<div class="halves"><div class="card"><h2>أخطأت فيها</h2>${bad.length?more(bad,s=>`<div class="rk"><span><b>${s.n}</b> ${B[s.n].t}</span><div class="prog"><i class="over" style="width:${s.bad/s.c*100}%"></i></div><span>غلط ${s.bad} من ${s.c}</span></div>`)+'<div class="row" style="margin-top:12px"><button class="go" id="tb-bad">تدرب عليها</button></div>':'<p>ولا غلطة للحين.</p>'}</div>
+<div class="card"><h2>طولت فيها</h2>${slow.length?more(slow,s=>`<div class="rk"><span><b>${s.n}</b> ${B[s.n].t}</span><div class="prog"><i style="width:${s.t/s.lim/mx*100}%"></i></div><span>أخذت ${tm(s.t/s.c)} من ${tm(s.lim/s.c)}</span></div>`)+'<div class="row" style="margin-top:12px"><button class="go" id="tb-slow">تدرب عليها</button></div>':'<p>كل أسئلتك ضمن الوقت.</p>'}</div></div>
+<div class="card" style="margin-top:18px"><h2>الاختبارات السابقة</h2>${[...H].reverse().map(h=>{const s=sums(h);return`<div class="hist"><span class="t"><b>${s.g} من ${s.z}</b> &nbsp;${new Date(h.end).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'})}<br><span class="mute">${h.mode=='mc'?'خيارات':'مقالي'}، الوقت ${tm(s.t)}</span></span><button data-open="${esc(h.id)}">افتح</button><button data-del="${esc(h.id)}">حذف</button></div>`}).join('')}</div>${tools}`;
+if($('tb-bad'))$('tb-bad').onclick=()=>retry(bad.map(s=>s.n));if($('tb-slow'))$('tb-slow').onclick=()=>retry(slow.map(s=>s.n))}
+if($('first'))$('first').onclick=()=>show('train');
+el.onclick=e=>{const d=e.target.dataset;if(d.open)result(H.find(h=>h.id==d.open));if(d.del)ask('تحذف هذا الاختبار نهائياً؟',()=>{H=H.filter(h=>h.id!=d.del);save('mt_hist',H);board()})};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(H)],{type:'application/json'}));a.download='نسخة تدريب الرياضيات.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('imp').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d)||!d.every(h=>Number.isFinite(h.id)&&Array.isArray(h.items)&&h.items.length&&h.items.every(x=>B[x.n]&&Number.isFinite(x.t)&&Number.isFinite(x.lim))))throw 0;const ids=new Set(H.map(h=>h.id));H=[...H,...d.filter(h=>!ids.has(h.id))].sort((a,b)=>a.id-b.id);save('mt_hist',H);board()}catch{ask('الملف هذا مو نسخة صحيحة.',null)}}}
+$('nav-train').onclick=()=>show('train');$('nav-board').onclick=()=>show('board');
+show('train');
+}
+</script>
+</body>
+</html>
